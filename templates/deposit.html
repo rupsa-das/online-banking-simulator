@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Deposit Money | SecureBank</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+        
+        <div class="sidebar-logo">
+            <div class="logo-icon">🏦</div>
+            <div>
+                <h2>SecureBank</h2>
+                <span>Digital Banking</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+            <a href="{{ url_for('customer.deposit') }}" class="active-nav">
+                Deposit
+            </a>
+            <a href="{{ url_for('customer.withdraw') }}">
+                Withdraw
+            </a>
+            <a href="{{ url_for('customer.transfer') }}">
+                Transfer
+            </a>
+            <a href="{{ url_for('customer.transactions') }}">
+                Transactions
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/logout">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="welcome-card">
+
+            <h1>Deposit Money</h1>
+
+            <p>
+                Add money securely to your bank account.
+            </p>
+
+        </div>
+
+
+        <!-- Deposit Form -->
+
+        <div class="form-card">
+
+            <h2>Make a Deposit</h2>
+
+            <p class="subtitle">
+                Current Balance:
+                ₹ {{ user.balance }}
+            </p>
+
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <label for="amount">
+                        Deposit Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="1"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Deposit Money
+                </button>
+
+            </form>
+
+
+            <p class="login-link">
+
+                <a href="/dashboard">
+                    ← Back to Dashboard
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

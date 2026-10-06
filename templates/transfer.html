@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Transfer Money | SecureBank</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ================================
+         SIDEBAR
+         ================================= -->
+    <aside class="sidebar">
+        
+        <div class="sidebar-logo">
+            <div class="logo-icon">🏦</div>
+            <div>
+                <h2>SecureBank</h2>
+                <span>Digital Banking</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+            <a href="{{ url_for('customer.deposit') }}">
+                Deposit
+            </a>
+            <a href="{{ url_for('customer.withdraw') }}">
+                Withdraw
+            </a>
+            <a href="{{ url_for('customer.transfer') }}" class="active-nav">
+                Transfer
+            </a>
+            <a href="{{ url_for('customer.transactions') }}">
+                Transactions
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/logout">Logout</a>
+        </div>
+
+    </aside>
+    <!-- ================================
+         MAIN CONTENT
+         ================================= -->
+
+    <div class="main-content">
+
+        <div class="welcome-card">
+
+            <h1>
+                Transfer Money
+            </h1>
+
+            <p>
+                Transfer money securely to another SecureBank account.
+            </p>
+
+        </div>
+
+
+        <!-- Transfer Form -->
+
+        <div class="form-card">
+
+            <h2>
+                Make a Transfer
+            </h2>
+
+            <p class="subtitle">
+
+                Available Balance:
+
+                <strong>
+                    ₹ {{ user.balance }}
+                </strong>
+
+            </p>
+
+
+            <!-- Error Message -->
+
+            {% if error %}
+
+                <div class="error-message">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- Form -->
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <label for="recipient_account">
+                        Recipient Account Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recipient_account"
+                        name="recipient_account"
+                        maxlength="20"
+                        placeholder="Enter recipient account number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="amount">
+                        Transfer Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="1"
+                        placeholder="Enter amount"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn"
+                >
+                    Transfer Money
+                </button>
+
+            </form>
+
+
+            <!-- Back -->
+
+            <p class="login-link">
+
+                <a href="{{ url_for('dashboard') }}">
+                    ← Back to Dashboard
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
