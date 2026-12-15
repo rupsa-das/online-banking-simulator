@@ -1,0 +1,12 @@
+venv/
+.bankenv/
+.env
+__pycache__/
+*.pyc
+instance/
+*.db
+*.sqlite
+*.sqlite3
+.vscode/
+.idea/
+.DS_Store
