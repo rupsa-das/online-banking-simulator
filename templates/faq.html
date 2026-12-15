@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs | SecureBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">🏦</div>
+            <div>
+                <h2>SecureBank</h2>
+                <span>Digital Banking</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('customer.deposit') }}">Deposit</a>
+            <a href="{{ url_for('customer.withdraw') }}">Withdraw</a>
+            <a href="{{ url_for('customer.transfer') }}">Transfer</a>
+            <a href="{{ url_for('customer.transactions') }}">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/logout">Logout</a>
+        </div>
+
+    </aside>
+
+    <div class="main-content">
+
+        <div class="welcome-card">
+            <h1>Help &amp; FAQs</h1>
+            <p>Answers to common questions about your SecureBank account.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>How do I deposit money?</summary>
+                <p>Open Deposit from the sidebar, enter the amount, and click Deposit Money. The amount is added to your account straight away.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I withdraw money?</summary>
+                <p>Open Withdraw, enter the amount, and submit. You can only withdraw up to your available balance.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I transfer money to someone?</summary>
+                <p>Open Transfer, enter the recipient's account number (like ACC100002) and the amount, then submit. Both you and the recipient will see the transfer in your transaction history.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why does it say "Recipient account not found"?</summary>
+                <p>The account number doesn't match any SecureBank account. Check it for typos and ask the recipient to confirm their account number from their dashboard.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How do I check my balance?</summary>
+                <p>Click Check Balance on your dashboard. Your balance is only shown on that page, so it isn't visible to anyone looking at the dashboard.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Where can I see my past transactions?</summary>
+                <p>Open Transactions from the sidebar to see every deposit, withdrawal, and transfer, with the date and time.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Why was my withdrawal or transfer rejected?</summary>
+                <p>The most common reasons are an amount higher than your balance, an amount of zero or less, or an invalid account number.</p>
+            </details>
+
+        </div>
+
+        <p class="login-link">
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+

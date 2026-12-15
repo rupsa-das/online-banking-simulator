@@ -88,13 +88,11 @@
             <span>simple.</span>
         </h1>
 
-
         <p>
-            Manage your money, track your balance,
-            deposit and withdraw funds — all from
-            one secure banking platform.
+            Deposit, withdraw and transfer money, and keep
+            track of every transaction, all from one
+            simple banking platform.
         </p>
-
 
         <div class="hero-buttons">
 
@@ -106,12 +104,11 @@
                 <span>→</span>
             </a>
 
-
             <a
-                href="/login"
+                href="#features"
                 class="hero-secondary-btn"
             >
-                Login to Account
+                See Features
             </a>
 
         </div>
@@ -128,7 +125,7 @@
             </div>
 
             <div>
-                ✓ 24/7 Access
+                ✓ Transaction History
             </div>
 
         </div>
@@ -142,96 +139,59 @@
 
     <div class="hero-visual">
 
-        <div class="bank-card">
+    <div class="bank-debit-card">
 
-            <div class="bank-card-top">
-
-                <span>
-                    SecureBank
-                </span>
-
-                <span>
-                    ✦
-                </span>
-
+        <div class="debit-card-top">
+            <div class="debit-card-brand">
+                <span class="debit-card-logo">🏦</span>
+                <span>SecureBank</span>
             </div>
-
-
-            <div class="chip">
-                ▰
-            </div>
-
-
-            <div class="card-number">
-
-                **** &nbsp; **** &nbsp; **** &nbsp; 4829
-
-            </div>
-
-
-            <div class="card-bottom">
-
-                <div>
-
-                    <small>
-                        CARD HOLDER
-                    </small>
-
-                    <strong>
-                        SECURE CUSTOMER
-                    </strong>
-
-                </div>
-
-
-                <div>
-
-                    <small>
-                        VALID THRU
-                    </small>
-
-                    <strong>
-                        12/29
-                    </strong>
-
-                </div>
-
-            </div>
-
+            <span class="debit-card-type">Debit Card</span>
         </div>
 
-
-        <div class="floating-balance">
-
-            <div class="balance-icon">
-                ₹
-            </div>
-
-            <div>
-
-                <small>
-                    Available Balance
-                </small>
-
-                <strong>
-                    ₹ 25,840.00
-                </strong>
-
-            </div>
-
+        <div class="debit-card-number">
+            **** **** **** 4829
         </div>
 
+        <div class="debit-card-bottom">
+            <span class="debit-card-name">Your Name</span>
+            <span class="debit-card-network">VISA</span>
+        </div>
 
-        <div class="floating-secure">
+    </div>
 
-            🔐
-            <span>
-                Bank-grade security
-            </span>
+
+    <div class="floating-balance">
+
+        <div class="balance-icon">
+            ↗
+        </div>
+
+        <div>
+
+            <small>
+                Transfer sent
+            </small>
+
+            <strong>
+                To ACC100002
+            </strong>
 
         </div>
 
     </div>
+
+
+    <div class="floating-secure">
+
+        🔒
+        <span>
+            Private balance
+        </span>
+
+    </div>
+
+</div>
 
 </section>
 
@@ -266,87 +226,100 @@
 
     <div class="feature-grid">
 
+    <!-- Feature 1 -->
 
-        <!-- Feature 1 -->
+    <div class="feature-card">
 
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                💰
-            </div>
-
-            <h3>
-                Easy Deposits
-            </h3>
-
-            <p>
-                Add money to your account quickly
-                and securely whenever you need it.
-            </p>
-
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4v14m0 0l-3-3m3 3l3-3M16 20V6m0 0l-3 3m3-3l3 3"/>
+            </svg>
         </div>
 
+        <h3>
+            Deposits &amp; Withdrawals
+        </h3>
 
-        <!-- Feature 2 -->
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                💸
-            </div>
-
-            <h3>
-                Easy Withdrawals
-            </h3>
-
-            <p>
-                Withdraw funds while keeping track
-                of your available account balance.
-            </p>
-
-        </div>
-
-
-        <!-- Feature 3 -->
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                📊
-            </div>
-
-            <h3>
-                Account Dashboard
-            </h3>
-
-            <p>
-                View your account information and
-                balance from one simple dashboard.
-            </p>
-
-        </div>
-
-
-        <!-- Feature 4 -->
-
-        <div class="feature-card">
-
-            <div class="feature-icon">
-                🔐
-            </div>
-
-            <h3>
-                Secure Access
-            </h3>
-
-            <p>
-                Your account is protected with
-                secure authentication and passwords.
-            </p>
-
-        </div>
+        <p>
+            Add money to your account or withdraw
+            it whenever you need, with every amount
+            checked before it is processed.
+        </p>
 
     </div>
+
+
+    <!-- Feature 2 -->
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h14m0 0l-3-3m3 3l-3 3M20 16H6m0 0l3-3m-3 3l3 3"/>
+            </svg>
+        </div>
+
+        <h3>
+            Easy Transfers
+        </h3>
+
+        <p>
+            Send money to another SecureBank
+            customer using just their account
+            number.
+        </p>
+
+    </div>
+
+
+    <!-- Feature 3 -->
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+            </svg>
+        </div>
+
+        <h3>
+            Transaction History
+        </h3>
+
+        <p>
+            See every deposit, withdrawal and
+            transfer with its date, time and
+            amount in one place.
+        </p>
+
+    </div>
+
+
+    <!-- Feature 4 -->
+
+    <div class="feature-card">
+
+        <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="9" rx="2"/>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+        </div>
+
+        <h3>
+            Private Balance
+        </h3>
+
+        <p>
+            Your balance stays hidden until you
+            choose to check it, so it is never
+            on show by accident.
+        </p>
+
+    </div>
+
+</div>
 
 </section>
 
@@ -365,38 +338,42 @@
 
 
         <div class="security-icon">
-            🛡️
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>
+                <path d="M9 12l2 2 4-4"/>
+            </svg>
         </div>
 
 
         <div>
 
             <span class="security-label">
-                SECURITY FIRST
+                SECURITY
             </span>
 
             <h2>
-                Your security is our priority.
+                Built with security in mind.
             </h2>
 
             <p>
-                SecureBank is designed with security
-                in mind, helping protect your account
-                information and financial activity.
+                Passwords are stored as hashes, banking
+                pages are only available after login,
+                and every transaction is validated
+                before it is processed.
             </p>
 
             <div class="security-points">
+
+                <span>
+                    ✓ Hashed Passwords
+                </span>
 
                 <span>
                     ✓ Protected Login
                 </span>
 
                 <span>
-                    ✓ Secure Passwords
-                </span>
-
-                <span>
-                    ✓ Account Protection
+                    ✓ Private Balance
                 </span>
 
             </div>
@@ -406,7 +383,6 @@
     </div>
 
 </section>
-
 
 
 <!-- =========================================
@@ -451,25 +427,27 @@
 
 
     <p>
-        © 2026 SecureBank. Built for secure
-        digital banking.
+        © 2026 SecureBank. Built by Rupsa Das, Ritureemaa Acharya, Sampurna Dey and Rupali Shree.
     </p>
 
 
     <div class="footer-links">
 
-        <a href="/login">
-            Login
+        <a href="/">
+            Home
         </a>
 
-        <a href="/register">
-            Register
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#security">
+            Security
         </a>
 
     </div>
 
 </footer>
-
 
 </body>
 

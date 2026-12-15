@@ -1971,3 +1971,529 @@ img {
         font-size: 25px;
     }
 }
+
+/* =========================================================
+   16. DECORATIVE BACKGROUND (finance doodles)
+   ========================================================= */
+
+.dashboard-container,
+.transaction-page {
+    position: relative;
+    background: linear-gradient(120deg, #d6c8e2 0%, #e9e2ee 55%, #f6f3f8 100%);
+}
+
+.dashboard-container::before,
+.transaction-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("../css/images/doodle-patterns.png") center / 800px auto repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sidebar {
+    z-index: 2;
+}
+
+.main-content,
+.transaction-main {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+/* =========================================================
+   17. DASHBOARD LAYOUT + DEBIT CARD
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 30px;
+    align-items: start;
+}
+
+.dashboard-left {
+    min-width: 0;
+}
+
+.bank-debit-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.6 / 1;
+    padding: 24px;
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--plum-deep), var(--primary));
+    box-shadow: 0 20px 40px rgba(var(--shadow-rgb), 0.28);
+}
+
+.bank-debit-card::before {
+    content: "";
+    position: absolute;
+    right: -70px;
+    bottom: -90px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.bank-debit-card > * {
+    position: relative;
+}
+
+.debit-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.debit-card-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.debit-card-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 17px;
+}
+
+.debit-card-number {
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.debit-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.debit-card-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.debit-card-network {
+    font-size: 26px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-right {
+        max-width: 380px;
+    }
+}
+
+/* =========================================================
+   18. HELP CARD + FAQ PAGE
+   ========================================================= */
+
+.help-card {
+    margin-top: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 5px 15px rgba(var(--shadow-rgb), 0.08);
+}
+
+.help-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.help-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2.5px solid var(--primary);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.help-text {
+    flex: 1;
+}
+
+.help-text h3 {
+    margin-bottom: 4px;
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.help-text p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.help-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 800px;
+}
+
+.faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.06);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    margin-top: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* ---------- Fixed doodle background (home page) ---------- */
+
+.home-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(120deg, #d6c8e2 0%, #e9e2ee 55%, #f6f3f8 100%);
+}
+
+.home-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("../css/images/doodle-patterns.png") center / 760px auto repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.27;
+    pointer-events: none;
+}
+
+/* ---------- Translucent sections, each with its own tint ---------- */
+
+.home-navbar {
+    background: rgba(249, 245, 239, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.hero-section {
+    background: radial-gradient(
+        circle at 80% 30%,
+        rgba(123, 83, 136, 0.15),
+        transparent 35%
+    );
+}
+
+.features-section {
+    background: rgba(249, 245, 239, 0.74);
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.security-section {
+    background: rgba(154, 116, 168, 0.18);
+}
+
+.cta-section {
+    background: linear-gradient(
+        135deg,
+        rgba(42, 26, 48, 0.9),
+        rgba(123, 83, 136, 0.86)
+    );
+}
+
+.home-footer {
+    background: rgba(28, 16, 36, 0.92);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-visual .bank-debit-card {
+    width: 390px;
+    transform: rotate(4deg);
+    z-index: 2;
+}
+
+/* ---------- Plum line icons (home page) ---------- */
+
+.feature-icon {
+    color: var(--primary);
+}
+
+.feature-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.security-icon {
+    color: var(--primary);
+}
+
+.security-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+/* =========================================================
+   20. LOGIN + REGISTER: slimmer left panel, doodles on the right
+   ========================================================= */
+
+/* ---------- Left (dark) panel: slimmer ---------- */
+
+.auth-left {
+    flex: 0 0 45%;
+    min-width: 0;
+    padding: 80px 60px;
+}
+
+/* ---------- Right (light) panel: doodle background ---------- */
+
+.auth-right {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #d6c8e2 0%, #e9e2ee 55%, #f6f3f8 100%);
+}
+
+.auth-right::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("../css/images/doodle-patterns.png") 0 0 / 760px auto repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.25;
+    pointer-events: none;
+    animation: doodle-drift 70s linear infinite;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-right::before {
+        animation: none;
+    }
+}
+
+/* ---------- Stacked layout on small screens ---------- */
+
+@media (max-width: 900px) {
+    .auth-left {
+        flex: none;
+        padding: 50px 30px;
+    }
+
+    .auth-right {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   21. TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-container,
+    .transaction-page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+    }
+
+    /* Logo: keep the icon and name, drop the tagline */
+
+    .sidebar .sidebar-logo,
+    .sidebar .transaction-logo {
+        padding: 0;
+        border-bottom: none;
+        flex-shrink: 0;
+    }
+
+    .sidebar .sidebar-logo span,
+    .sidebar .transaction-logo span {
+        display: none;
+    }
+
+    /* Links: one row that scrolls sideways */
+
+    .sidebar .sidebar-nav,
+    .sidebar .transaction-nav {
+        display: flex;
+        flex-direction: row;
+        flex: 1;
+        min-width: 0;
+        margin-top: 0;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar .sidebar-nav::-webkit-scrollbar,
+    .sidebar .transaction-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar .sidebar-nav a,
+    .sidebar .transaction-nav a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 10px 14px;
+    }
+
+    /* Logout: stays at the end of the bar */
+
+    .sidebar .sidebar-bottom {
+        margin: 0;
+        padding: 0;
+        border-top: none;
+        flex-shrink: 0;
+    }
+
+    .sidebar .sidebar-bottom a {
+        white-space: nowrap;
+        padding: 10px 14px;
+    }
+
+    /* Email no longer breaks in the middle of a word */
+
+    .info-card p {
+        font-size: 18px;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* =========================================================
+   22. PHONE: logo on top, scrollable links row below
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) max-content;
+        grid-template-rows: auto auto;
+        align-items: center;
+        row-gap: 8px;
+        padding: 12px 16px 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Row 1: logo stays in view while the links scroll */
+
+    .sidebar .sidebar-logo,
+    .sidebar .transaction-logo {
+        grid-column: 1 / -1;
+        justify-self: start;
+        position: sticky;
+        left: 16px;
+    }
+
+    /* Row 2: links and Logout scroll as one strip */
+
+    .sidebar .sidebar-nav,
+    .sidebar .transaction-nav {
+        grid-row: 2;
+        grid-column: 1;
+        flex: none;
+        overflow: visible;
+    }
+
+    .sidebar .sidebar-bottom {
+        grid-row: 2;
+        grid-column: 2;
+        margin-left: 6px;
+    }
+}

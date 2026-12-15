@@ -61,152 +61,144 @@
 
     </aside>
 
-
-
     <!-- =================================
-         MAIN CONTENT
-         ================================= -->
+     MAIN CONTENT
+     ================================= -->
 
-    <div class="main-content">
+<div class="main-content">
+
+    <div class="dashboard-grid">
 
 
-        <!-- =================================
-             WELCOME CARD
-             ================================= -->
+        <!-- ============ LEFT COLUMN ============ -->
 
-        <div class="welcome-card">
+        <div class="dashboard-left">
 
-            <h1>
-                Welcome, {{ user.full_name }}
-            </h1>
+            <!-- WELCOME CARD -->
 
-            <p>
-                Manage your account securely and efficiently.
-            </p>
+            <div class="welcome-card">
+
+                <h1>
+                    Welcome, {{ user.full_name }}
+                </h1>
+
+                <p>
+                    Manage your account securely and efficiently.
+                </p>
+
+            </div>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="cards">
+
+                <!-- Account Number -->
+
+                <div class="info-card">
+
+                    <h3>
+                        Account Number
+                    </h3>
+
+                    <p>
+                        {{ user.account_number }}
+                    </p>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="info-card">
+
+                    <h3>
+                        Email
+                    </h3>
+
+                    <p>
+                        {{ user.email }}
+                    </p>
+
+                </div>
+
+
+                <!-- Current Balance -->
+
+                <div class="info-card">
+
+                    <h3>
+                        Current Balance
+                    </h3>
+
+                    <a
+                        href="{{ url_for('customer.check_balance') }}"
+                        class="dashboard-btn"
+                    >
+                        Check Balance
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 
 
+        <!-- ============ RIGHT COLUMN ============ -->
 
-        <!-- =================================
-             ACCOUNT INFORMATION
-             ================================= -->
+        <div class="dashboard-right">
 
-        <div class="cards">
+            <!-- DEBIT CARD -->
 
+            <div class="bank-debit-card">
 
-            <!-- Account Number -->
+                <div class="debit-card-top">
+                    <div class="debit-card-brand">
+                        <span class="debit-card-logo">🏦</span>
+                        <span>SecureBank</span>
+                    </div>
+                    <span class="debit-card-type">Debit Card</span>
+                </div>
 
-            <div class="info-card">
+                <div class="debit-card-number">
+                    **** **** **** {{ user.account_number[-4:] }}
+                </div>
 
-                <h3>
-                    Account Number
-                </h3>
-
-                <p>
-                    {{ user.account_number }}
-                </p>
-
-            </div>
-
-
-
-            <!-- Email -->
-
-            <div class="info-card">
-
-                <h3>
-                    Email
-                </h3>
-
-                <p>
-                    {{ user.email }}
-                </p>
+                <div class="debit-card-bottom">
+                    <span class="debit-card-name">{{ user.full_name }}</span>
+                    <span class="debit-card-network">VISA</span>
+                </div>
 
             </div>
 
+            <!-- HELP CARD -->
 
+            <div class="help-card">
 
-            <!-- Current Balance -->
+                <div class="help-top">
 
-            <div class="info-card">
+                    <div class="help-icon">?</div>
 
-                <h3>
-                    Current Balance
-                </h3>
+                    <div class="help-text">
+                        <h3>Need Help?</h3>
+                        <p>Check out our FAQs for common questions and support.</p>
+                    </div>
 
-                <p>
-                    ₹ {{ user.balance }}
-                </p>
+                </div>
+
+                <a href="{{ url_for('customer.faq') }}" class="dashboard-btn help-btn">
+                    View FAQs
+                </a>
 
             </div>
-
-        </div>
-
-
-
-        <!-- =================================
-             BANKING ACTIONS
-             ================================= -->
-
-        <div class="action-buttons">
-
-
-            <!-- =================================
-                 DEPOSIT
-                 ================================= -->
-
-            <a
-                href="{{ url_for('customer.deposit') }}"
-                class="dashboard-btn"
-            >
-                Deposit
-            </a>
-
-
-
-            <!-- =================================
-                 WITHDRAW
-                 ================================= -->
-
-            <a
-                href="{{ url_for('customer.withdraw') }}"
-                class="dashboard-btn"
-            >
-                Withdraw
-            </a>
-
-
-
-            <!-- =================================
-                 TRANSFER
-                 ================================= -->
-
-            <a
-                href="{{ url_for('customer.transfer') }}"
-                class="dashboard-btn"
-            >
-                Transfer
-            </a>
-
-
-
-            <!-- =================================
-                 TRANSACTIONS
-                 ================================= -->
-
-            <a
-                href="{{ url_for('customer.transactions') }}"
-                class="dashboard-btn"
-            >
-                Transactions
-            </a>
-
 
         </div>
 
 
     </div>
+
+</div>
 
 </div>
 

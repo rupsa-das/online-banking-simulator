@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Balance | SecureBank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">🏦</div>
+            <div>
+                <h2>SecureBank</h2>
+                <span>Digital Banking</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('customer.deposit') }}">Deposit</a>
+            <a href="{{ url_for('customer.withdraw') }}">Withdraw</a>
+            <a href="{{ url_for('customer.transfer') }}">Transfer</a>
+            <a href="{{ url_for('customer.transactions') }}">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/logout">Logout</a>
+        </div>
+
+    </aside>
+
+    <div class="main-content">
+
+    <div class="welcome-card">
+        <h1>Account Balance</h1>
+        <p>Your available balance is shown below.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="info-card">
+            <h3>Available Balance</h3>
+            <p>₹ {{ "%.2f"|format(balance or 0) }}</p>
+        </div>
+
+    </div>
+
+    <p class="login-link">
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+    </p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>     
