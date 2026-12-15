@@ -127,126 +127,6 @@
         </div>
 
 
-
-        <!-- =============================================
-             SUMMARY CARDS
-             ============================================= -->
-
-        <div class="transaction-summary">
-
-
-            <!-- CURRENT BALANCE -->
-
-            <div class="summary-card balance-summary">
-
-                <div class="summary-top">
-
-                    <div class="summary-icon">
-                        💳
-                    </div>
-
-                    <span>
-                        Current Balance
-                    </span>
-
-                </div>
-
-                <h2>
-                    ₹{{ "%.2f"|format(user.balance or 0) }}
-                </h2>
-
-                <p>
-                    Available account balance
-                </p>
-
-            </div>
-
-
-
-            <!-- TOTAL DEPOSIT -->
-
-            <div class="summary-card deposit-summary">
-
-                <div class="summary-top">
-
-                    <div class="summary-icon">
-                        ↓
-                    </div>
-
-                    <span>
-                        Total Deposits
-                    </span>
-
-                </div>
-
-                <h2>
-                    ₹{{ "%.2f"|format(total_deposits) }}
-                </h2>
-
-                <p>
-                    Money added to account
-                </p>
-
-            </div>
-
-
-
-            <!-- TOTAL WITHDRAWAL -->
-
-            <div class="summary-card withdraw-summary">
-
-                <div class="summary-top">
-
-                    <div class="summary-icon">
-                        ↑
-                    </div>
-
-                    <span>
-                        Total Withdrawals
-                    </span>
-
-                </div>
-
-                <h2>
-                    ₹{{ "%.2f"|format(total_withdrawals) }}
-                </h2>
-
-                <p>
-                    Money withdrawn
-                </p>
-
-            </div>
-            
-            <!-- NET ACTIVITY -->
-            
-            <div class="summary-card count-summary">
-
-                <div class="summary-top">
-
-                    <div class="summary-icon">
-                        📊
-                    </div>
-
-                    <span>
-                        Net Activity
-                    </span>
-
-                </div>
-
-                <h2>
-                    ₹{{ "%.2f"|format(net_activity) }}
-                </h2>
-
-                <p>
-                    Overall account activity
-                </p>
-                
-            </div>
-
-        </div>
-
-
-
         <!-- =============================================
              TRANSACTION SECTION
              ============================================= -->
@@ -380,15 +260,11 @@
                     <div class="transaction-date">
 
                         <strong>
-                            {{ transaction.created_at.strftime(
-                                "%d %b %Y"
-                            ) }}
+                            {{ transaction.created_at|ist("%d %b %Y") }}
                         </strong>
 
                         <span>
-                            {{ transaction.created_at.strftime(
-                                "%I:%M %p"
-                            ) }}
+                            {{ transaction.created_at|ist("%I:%M %p") }}
                         </span>
 
                     </div>
@@ -432,15 +308,6 @@
                             </strong>
 
                         {% endif %}
-
-                        <span>
-
-                            Balance:
-                            ₹{{ "%.2f"|format(
-                                transaction.balance_after
-                            ) }}
-
-                        </span>
 
                     </div>
 
