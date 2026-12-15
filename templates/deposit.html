@@ -79,13 +79,13 @@
 
             <h2>Make a Deposit</h2>
 
-            <p class="subtitle">
-                Current Balance:
-                ₹ {{ user.balance }}
-            </p>
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
 
-
-            <form method="POST">
+            <form method="POST" novalidate>
 
                 <div class="input-group">
 
@@ -114,15 +114,6 @@
                 </button>
 
             </form>
-
-
-            <p class="login-link">
-
-                <a href="/dashboard">
-                    ← Back to Dashboard
-                </a>
-
-            </p>
 
         </div>
 

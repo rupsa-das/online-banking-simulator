@@ -86,17 +86,6 @@
                 Make a Transfer
             </h2>
 
-            <p class="subtitle">
-
-                Available Balance:
-
-                <strong>
-                    ₹ {{ user.balance }}
-                </strong>
-
-            </p>
-
-
             <!-- Error Message -->
 
             {% if error %}
@@ -110,7 +99,7 @@
 
             <!-- Form -->
 
-            <form method="POST">
+            <form method="POST" novalidate>
 
                 <div class="input-group">
 
@@ -157,17 +146,6 @@
                 </button>
 
             </form>
-
-
-            <!-- Back -->
-
-            <p class="login-link">
-
-                <a href="{{ url_for('dashboard') }}">
-                    ← Back to Dashboard
-                </a>
-
-            </p>
 
         </div>
 
